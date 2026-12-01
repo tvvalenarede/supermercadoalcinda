@@ -143,10 +143,21 @@
   .search{position:relative;background:var(--gray-100);border-radius:999px;display:flex;align-items:center;padding:0 6px 0 18px;transition:.2s;border:2px solid transparent}
   .search:focus-within{background:#fff;border-color:var(--green-500);box-shadow:0 0 0 4px rgba(216,31,38,.12)}
   .search svg{color:var(--gray-500);flex-shrink:0}
-  .search input{flex:1;border:none;background:transparent;padding:14px 12px;font-size:.95rem;outline:none;color:var(--gray-900)}
+  .search input{flex:1;border:none;background:transparent;padding:14px 12px;font-size:.95rem;outline:none;color:var(--gray-900);min-width:0}
   .search input::placeholder{color:var(--gray-500)}
-  .search button{background:var(--green-600);color:#fff;border-radius:999px;padding:10px 22px;font-weight:700;font-size:.88rem;transition:.2s}
-  .search button:hover{background:var(--green-700)}
+  .search-clear{
+    display:none;
+    width:30px;height:30px;border-radius:50%;
+    background:var(--gray-300);color:var(--gray-700);
+    font-size:.7rem;font-weight:800;
+    align-items:center;justify-content:center;
+    transition:.2s;margin-right:6px;flex-shrink:0;
+  }
+  .search-clear:hover{background:var(--red-500);color:#fff}
+  .search-clear.show{display:flex}
+  .search button[type="button"]:not(.search-clear){background:var(--green-600);color:#fff;border-radius:999px;padding:10px 22px;font-weight:700;font-size:.88rem;transition:.2s}
+  .search button[type="button"]:not(.search-clear):hover{background:var(--green-700)}
+  .search button[type="button"]:not(.search-clear):active{transform:scale(.97)}
 
   .header-actions{display:flex;align-items:center;gap:14px}
   .icon-btn{position:relative;width:46px;height:46px;border-radius:12px;background:var(--gray-100);display:flex;align-items:center;justify-content:center;transition:.2s;color:var(--gray-700)}
@@ -196,131 +207,32 @@
   .see-all{color:var(--green-600);font-weight:700;font-size:.9rem;display:flex;align-items:center;gap:6px;transition:.2s}
   .see-all:hover{gap:10px}
 
-  /* ===== GALERIA DE FOTOS (2 em 2) ===== */
+  /* ===== GALERIA DE FOTOS ===== */
   .photo-gallery{max-width:1280px;margin:56px auto;padding:0 20px}
   .photo-gallery .section-head{margin-bottom:26px}
   .photo-gallery .section-head h2{font-size:1.75rem;font-weight:900;letter-spacing:-.02em}
   .photo-gallery .section-head p{color:var(--gray-500);font-size:.95rem;margin-top:4px}
   .photo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-  .photo-card{
-    border-radius:var(--radius);
-    overflow:hidden;
-    box-shadow:var(--shadow-md);
-    transition:transform .3s, box-shadow .3s;
-    position:relative;
-    background:#fff;
-    display:block;
-    border:1px solid var(--gray-100);
-  }
-  .photo-card img{
-    width:100%;
-    height:100%;
-    aspect-ratio:16/10;
-    object-fit:cover;
-    display:block;
-    transition:transform .55s cubic-bezier(.34,1.56,.64,1);
-  }
-  .photo-card::after{
-    content:'';
-    position:absolute;
-    inset:0;
-    background:linear-gradient(180deg, transparent 55%, rgba(0,0,0,.4));
-    pointer-events:none;
-    opacity:.55;
-    transition:opacity .35s;
-  }
-  .photo-card:hover{
-    transform:translateY(-5px);
-    box-shadow:var(--shadow-lg);
-  }
-  .photo-card:hover img{
-    transform:scale(1.06);
-  }
-  .photo-card:hover::after{
-    opacity:.75;
-  }
-  .photo-caption{
-    position:absolute;
-    bottom:14px;
-    left:18px;
-    color:#fff;
-    font-size:.9rem;
-    font-weight:700;
-    z-index:2;
-    display:flex;
-    align-items:center;
-    gap:8px;
-    text-shadow:0 2px 8px rgba(0,0,0,.4);
-  }
-  .photo-caption .dot{
-    width:8px;
-    height:8px;
-    border-radius:50%;
-    background:var(--yellow-500);
-    box-shadow:0 0 0 3px rgba(250,204,21,.35);
-  }
+  .photo-card{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-md);transition:transform .3s, box-shadow .3s;position:relative;background:#fff;display:block;border:1px solid var(--gray-100)}
+  .photo-card img{width:100%;height:100%;aspect-ratio:16/10;object-fit:cover;display:block;transition:transform .55s cubic-bezier(.34,1.56,.64,1)}
+  .photo-card::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg, transparent 55%, rgba(0,0,0,.4));pointer-events:none;opacity:.55;transition:opacity .35s}
+  .photo-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+  .photo-card:hover img{transform:scale(1.06)}
+  .photo-card:hover::after{opacity:.75}
+  .photo-caption{position:absolute;bottom:14px;left:18px;color:#fff;font-size:.9rem;font-weight:700;z-index:2;display:flex;align-items:center;gap:8px;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+  .photo-caption .dot{width:8px;height:8px;border-radius:50%;background:var(--yellow-500);box-shadow:0 0 0 3px rgba(250,204,21,.35)}
 
-  /* ===== FOTO EM DESTAQUE (RR5) — split layout ===== */
+  /* ===== FOTO EM DESTAQUE ===== */
   .featured-photo{max-width:1280px;margin:56px auto;padding:0 20px}
-  .featured-inner{
-    display:grid;
-    grid-template-columns:1.15fr 1fr;
-    border-radius:var(--radius);
-    overflow:hidden;
-    box-shadow:var(--shadow-lg);
-    background:#fff;
-    border:1px solid var(--gray-100);
-  }
+  .featured-inner{display:grid;grid-template-columns:1.15fr 1fr;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg);background:#fff;border:1px solid var(--gray-100)}
   .featured-img{position:relative;overflow:hidden;background:var(--gray-100)}
-  .featured-img img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    aspect-ratio:4/3;
-    display:block;
-    transition:transform .55s cubic-bezier(.34,1.56,.64,1);
-  }
+  .featured-img img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;display:block;transition:transform .55s cubic-bezier(.34,1.56,.64,1)}
   .featured-img:hover img{transform:scale(1.05)}
-  .featured-content{
-    padding:48px 44px;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    gap:16px;
-    background:linear-gradient(135deg, #fff 0%, #fef7f7 100%);
-  }
-  .featured-content .tag{
-    display:inline-flex;
-    align-items:center;
-    gap:6px;
-    background:var(--green-100);
-    color:var(--green-700);
-    padding:6px 14px;
-    border-radius:999px;
-    font-size:.76rem;
-    font-weight:800;
-    text-transform:uppercase;
-    letter-spacing:.06em;
-    width:fit-content;
-  }
-  .featured-content h3{
-    font-size:1.8rem;
-    font-weight:900;
-    line-height:1.2;
-    color:var(--green-900);
-    letter-spacing:-.02em;
-  }
-  .featured-content p{
-    font-size:.98rem;
-    color:var(--gray-700);
-    line-height:1.6;
-  }
-  .featured-content .featured-cta{
-    margin-top:8px;
-    display:flex;
-    gap:10px;
-    flex-wrap:wrap;
-  }
+  .featured-content{padding:48px 44px;display:flex;flex-direction:column;justify-content:center;gap:16px;background:linear-gradient(135deg, #fff 0%, #fef7f7 100%)}
+  .featured-content .tag{display:inline-flex;align-items:center;gap:6px;background:var(--green-100);color:var(--green-700);padding:6px 14px;border-radius:999px;font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;width:fit-content}
+  .featured-content h3{font-size:1.8rem;font-weight:900;line-height:1.2;color:var(--green-900);letter-spacing:-.02em}
+  .featured-content p{font-size:.98rem;color:var(--gray-700);line-height:1.6}
+  .featured-content .featured-cta{margin-top:8px;display:flex;gap:10px;flex-wrap:wrap}
 
   /* CATEGORY CARDS */
   .cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
@@ -426,66 +338,14 @@
   .toast.error{border-left-color:var(--red-500)}
   @keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 
-  /* =========================================================
-     BOTÕES FLUTUANTES — HORIZONTAL, CENTRALIZADOS NA BASE
-     ========================================================= */
-  .float-stack{
-    position:fixed;
-    bottom:20px;
-    left:50%;
-    transform:translateX(-50%);
-    z-index:800;
-    display:flex;
-    flex-direction:row;
-    gap:14px;
-    align-items:center;
-    justify-content:center;
-    padding:10px 16px;
-    background:rgba(255,255,255,.94);
-    -webkit-backdrop-filter:blur(14px);
-    backdrop-filter:blur(14px);
-    border-radius:999px;
-    box-shadow:0 10px 40px rgba(0,0,0,.22), 0 2px 8px rgba(0,0,0,.08);
-    border:1px solid rgba(255,255,255,.8);
-    animation:floatIn .5s cubic-bezier(.34,1.56,.64,1);
-  }
-  @keyframes floatIn{
-    from{opacity:0;transform:translateX(-50%) translateY(20px)}
-    to{opacity:1;transform:translateX(-50%) translateY(0)}
-  }
-  .float-btn{
-    width:52px;
-    height:52px;
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    color:#fff;
-    transition:transform .25s, box-shadow .25s;
-    position:relative;
-    flex-shrink:0;
-  }
+  /* BOTÕES FLUTUANTES */
+  .float-stack{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:800;display:flex;flex-direction:row;gap:14px;align-items:center;justify-content:center;padding:10px 16px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:999px;box-shadow:0 10px 40px rgba(0,0,0,.22), 0 2px 8px rgba(0,0,0,.08);border:1px solid rgba(255,255,255,.8);animation:floatIn .5s cubic-bezier(.34,1.56,.64,1)}
+  @keyframes floatIn{from{opacity:0;transform:translateX(-50%) translateY(20px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+  .float-btn{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;transition:transform .25s, box-shadow .25s;position:relative;flex-shrink:0}
   .float-btn svg{width:26px;height:26px;display:block}
   .float-btn:hover{transform:translateY(-3px) scale(1.08)}
   .float-btn:active{transform:translateY(-1px) scale(.96)}
-  .float-btn::after{
-    content:attr(data-tip);
-    position:absolute;
-    bottom:calc(100% + 12px);
-    left:50%;
-    transform:translateX(-50%) translateY(6px);
-    background:rgba(15,23,42,.92);
-    color:#fff;
-    font-size:.72rem;
-    font-weight:600;
-    padding:6px 12px;
-    border-radius:8px;
-    white-space:nowrap;
-    opacity:0;
-    pointer-events:none;
-    transition:.2s;
-    box-shadow:0 4px 12px rgba(0,0,0,.2);
-  }
+  .float-btn::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%) translateY(6px);background:rgba(15,23,42,.92);color:#fff;font-size:.72rem;font-weight:600;padding:6px 12px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:.2s;box-shadow:0 4px 12px rgba(0,0,0,.2)}
   .float-btn:hover::after{opacity:1;transform:translateX(-50%) translateY(0)}
   .float-btn.wa{background:#25d366;box-shadow:0 8px 20px rgba(37,211,102,.45)}
   .float-btn.wa:hover{box-shadow:0 12px 28px rgba(37,211,102,.6)}
@@ -536,14 +396,13 @@
     .float-stack{gap:8px;padding:7px 10px}
     .float-btn{width:42px;height:42px}
     .float-btn svg{width:20px;height:20px}
+    .search button[type="button"]:not(.search-clear){padding:10px 14px;font-size:.82rem}
   }
 </style>
 </head>
 <body>
 
-<!-- =========================================================
-     BANNER DA LOJA — GIF animado clicável → WhatsApp
-     ========================================================= -->
+<!-- BANNER DA LOJA -->
 <a href="https://wa.me/5512997690407?text=Ol%C3%A1%21%20Vim%20pelo%20site%20do%20Supermercado%20RND%20e%20gostaria%20de%20fazer%20um%20pedido%20%F0%9F%9B%92"
    target="_blank" rel="noopener"
    class="store-banner"
@@ -551,7 +410,7 @@
   <span class="store-banner-tag">🏪 Nossa loja</span>
   <img
     src="5634c105c9e333d38c189a6d6444ebbcb5202b6b094b8ed458c036fc25c0d518.gif"
-    alt="Supermercado RND - Jardim Continental, Taubaté - Clique para pedir pelo WhatsApp"
+    alt="Supermercado RND - Jardim Continental, Taubaté"
     onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/tvvalenarede/SUPERMERCADORND/main/5634c105c9e333d38c189a6d6444ebbcb5202b6b094b8ed458c036fc25c0d518.gif'">
   <span class="store-banner-cta">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -585,8 +444,9 @@
 
     <div class="search">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-      <input type="text" id="searchInput" placeholder="Buscar arroz, feijão, refrigerante...">
-      <button type="button">Buscar</button>
+      <input type="text" id="searchInput" placeholder="Buscar arroz, feijão, refrigerante..." autocomplete="off">
+      <button type="button" id="searchClear" class="search-clear" title="Limpar busca" aria-label="Limpar busca">✕</button>
+      <button type="button" id="searchBtn" aria-label="Buscar">Buscar</button>
     </div>
 
     <div class="header-actions">
@@ -635,9 +495,7 @@
   </div>
 </section>
 
-<!-- =========================================================
-     GALERIA 1 — RR1 + RR2 (2 em 2)
-     ========================================================= -->
+<!-- GALERIA 1 -->
 <section class="photo-gallery">
   <div class="section-head">
     <div>
@@ -677,14 +535,12 @@
       <h2 id="productsTitle">Ofertas da semana</h2>
       <p id="productsSub">Os melhores preços para você economizar</p>
     </div>
-    <a href="#" class="see-all">Ver todos →</a>
+    <a href="#" class="see-all" id="seeAllBtn">Ver todos →</a>
   </div>
   <div class="product-grid" id="productGrid"></div>
 </section>
 
-<!-- =========================================================
-     GALERIA 2 — RR3 + RR4 (2 em 2)
-     ========================================================= -->
+<!-- GALERIA 2 -->
 <section class="photo-gallery">
   <div class="section-head">
     <div>
@@ -717,9 +573,7 @@
   </div>
 </section>
 
-<!-- =========================================================
-     FOTO EM DESTAQUE — RR5 (split com CTA)
-     ========================================================= -->
+<!-- FOTO EM DESTAQUE -->
 <section class="featured-photo">
   <div class="featured-inner">
     <div class="featured-img">
@@ -749,45 +603,27 @@
   <div class="contact-grid">
     <div class="contact-card">
       <div class="ico">🛒</div>
-      <div>
-        <strong>Pedidos Online</strong>
-        <span>WhatsApp: <a href="https://wa.me/5512997690407" target="_blank">(12) 99769-0407</a></span>
-      </div>
+      <div><strong>Pedidos Online</strong><span>WhatsApp: <a href="https://wa.me/5512997690407" target="_blank">(12) 99769-0407</a></span></div>
     </div>
     <div class="contact-card">
       <div class="ico">📞</div>
-      <div>
-        <strong>Telefone da Loja</strong>
-        <span><a href="tel:+551236353567">(12) 3635-3567</a></span>
-      </div>
+      <div><strong>Telefone da Loja</strong><span><a href="tel:+551236353567">(12) 3635-3567</a></span></div>
     </div>
     <div class="contact-card">
       <div class="ico">📍</div>
-      <div>
-        <strong>Endereço 1</strong>
-        <span>R. Três, 280 — Jardim Continental<br>Taubaté - SP · CEP 12092-786</span>
-      </div>
+      <div><strong>Endereço 1</strong><span>R. Três, 280 — Jardim Continental<br>Taubaté - SP · CEP 12092-786</span></div>
     </div>
     <div class="contact-card">
       <div class="ico">📍</div>
-      <div>
-        <strong>Endereço 2</strong>
-        <span>Av. Deputado Tarcílio Bernardo, 270<br>Jardim Continental II · Taubaté - SP · CEP 12093-686</span>
-      </div>
+      <div><strong>Endereço 2</strong><span>Av. Deputado Tarcílio Bernardo, 270<br>Jardim Continental II · Taubaté - SP · CEP 12093-686</span></div>
     </div>
     <div class="contact-card">
       <div class="ico">🧾</div>
-      <div>
-        <strong>CNPJ</strong>
-        <span>49.381.687/0001-41<br>Super RND Service Terceirizados Ltda.</span>
-      </div>
+      <div><strong>CNPJ</strong><span>49.381.687/0001-41<br>Super RND Service Terceirizados Ltda.</span></div>
     </div>
     <div class="contact-card">
       <div class="ico">🕒</div>
-      <div>
-        <strong>Horário</strong>
-        <span>Consulte pelo telefone<br>(12) 3635-3567</span>
-      </div>
+      <div><strong>Horário</strong><span>Consulte pelo telefone<br>(12) 3635-3567</span></div>
     </div>
   </div>
 </section>
@@ -798,10 +634,7 @@
     <div class="footer-col">
       <div class="footer-logo">
         <div class="logo-mark">RND</div>
-        <div class="logo-text">
-          <strong>RND</strong>
-          <span>Taubaté · Jardim Continental</span>
-        </div>
+        <div class="logo-text"><strong>RND</strong><span>Taubaté · Jardim Continental</span></div>
       </div>
       <p>Supermercado RND: seu mercado completo em Taubaté. Compre online e receba em casa com rapidez e segurança.</p>
     </div>
@@ -862,27 +695,16 @@
 <!-- TOAST -->
 <div class="toast-wrap" id="toastWrap"></div>
 
-<!-- =========================================================
-     BOTÕES FLUTUANTES — HORIZONTAL, CENTRALIZADOS NA BASE
-     ========================================================= -->
+<!-- BOTÕES FLUTUANTES -->
 <div class="float-stack" aria-label="Redes sociais e atendimento">
-  <a href="https://wa.me/5512997690407" target="_blank" rel="noopener"
-     class="float-btn wa" data-tip="Pedir pelo WhatsApp" aria-label="WhatsApp">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
-    </svg>
+  <a href="https://wa.me/5512997690407" target="_blank" rel="noopener" class="float-btn wa" data-tip="Pedir pelo WhatsApp" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
   </a>
-  <a href="https://instagram.com/tvvalenarede" target="_blank" rel="noopener"
-     class="float-btn ig" data-tip="Instagram @tvvalenarede" aria-label="Instagram">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
-    </svg>
+  <a href="https://instagram.com/tvvalenarede" target="_blank" rel="noopener" class="float-btn ig" data-tip="Instagram @tvvalenarede" aria-label="Instagram">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
   </a>
-  <a href="https://facebook.com/TVRBRAZIL" target="_blank" rel="noopener"
-     class="float-btn fb" data-tip="Facebook TVRBRAZIL" aria-label="Facebook">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-    </svg>
+  <a href="https://facebook.com/TVRBRAZIL" target="_blank" rel="noopener" class="float-btn fb" data-tip="Facebook TVRBRAZIL" aria-label="Facebook">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
   </a>
 </div>
 
@@ -890,7 +712,7 @@
 /* =========================================================
    CONFIGURAÇÃO CENTRAL
    ========================================================= */
-const WHATSAPP_NUMBER = '5512997690407'; // (12) 99769-0407 ✅
+const WHATSAPP_NUMBER = '5512997690407';
 
 const CATEGORIES = [
   { id:'graos',    name:'Grãos & Cereais', emoji:'🌾', desc:'Arroz, feijão, milho' },
@@ -901,12 +723,8 @@ const CATEGORIES = [
   { id:'padaria',  name:'Padaria',         emoji:'🥖', desc:'Pães, bolos, torradas' }
 ];
 
-/* =========================================================
-   PRODUTOS — SINCRONIZADOS COM "RND 3 - Página1.csv"
-   (id, cat, name, emoji, price, old, unit, tag)
-   ========================================================= */
+/* PRODUTOS — SINCRONIZADOS COM "RND 3 - Página1.csv" */
 const PRODUCTS = [
-  // GRÃOS & CEREAIS
   { id:1,  cat:'graos',    name:'Arroz - Promoção',              emoji:'🍚', price:15.99, old:29.90, unit:'Pacote 5kg',      tag:'promo' },
   { id:2,  cat:'graos',    name:'Feijão Tarumã',                 emoji:'🫘', price:7.99,  old:9.90,  unit:'Pacote 1kg',      tag:'promo' },
   { id:3,  cat:'graos',    name:'Feijão Preto - 1kg',            emoji:'🫘', price:9.29,  old:null,  unit:'Pacote 1kg',      tag:null },
@@ -914,7 +732,6 @@ const PRODUCTS = [
   { id:5,  cat:'graos',    name:'Lentilha - 500g',               emoji:'🫘', price:7.49,  old:null,  unit:'Pacote 500g',     tag:null },
   { id:6,  cat:'graos',    name:'Arroz Integral - 1kg',          emoji:'🌾', price:9.90,  old:null,  unit:'Pacote 1kg',      tag:'new' },
 
-  // BEBIDAS
   { id:7,  cat:'bebidas',  name:'Refrigerante Coca-Cola 2L',     emoji:'🥤', price:8.49,  old:12.90, unit:'Garrafa 2L',      tag:'promo' },
   { id:8,  cat:'bebidas',  name:'Guaraná Antarctica 2L',         emoji:'🥤', price:8.99,  old:null,  unit:'Garrafa 2L',      tag:null },
   { id:9,  cat:'bebidas',  name:'Suco Maguary',                  emoji:'🧃', price:4.99,  old:null,  unit:'Garrafa 1L',      tag:null },
@@ -922,7 +739,6 @@ const PRODUCTS = [
   { id:11, cat:'bebidas',  name:'Cerveja Brahma',                emoji:'🍺', price:3.49,  old:5.80,  unit:'Lata 269ml',      tag:'promo' },
   { id:12, cat:'bebidas',  name:'Energético 473ml',              emoji:'⚡', price:9.90,  old:null,  unit:'Lata 473ml',      tag:'new' },
 
-  // MERCEARIA
   { id:13, cat:'mercearia',name:'Óleo de Soja - 900ml',          emoji:'🛢️', price:7.39,  old:8.90,  unit:'Garrafa 900ml',   tag:'promo' },
   { id:14, cat:'mercearia',name:'Açúcar Refinado - 1kg',         emoji:'🍬', price:3.19,  old:null,  unit:'Pacote 1kg',      tag:null },
   { id:15, cat:'mercearia',name:'Café Melita',                   emoji:'☕', price:22.99, old:23.79, unit:'Pacote 500g',     tag:'promo' },
@@ -931,21 +747,18 @@ const PRODUCTS = [
   { id:18, cat:'mercearia',name:'Farinha de Trigo 1kg',          emoji:'🌾', price:6.49,  old:null,  unit:'Pacote 1kg',      tag:null },
   { id:19, cat:'mercearia',name:'Molho de Tomate 340g',          emoji:'🍅', price:3.99,  old:null,  unit:'Sachê 340g',      tag:null },
 
-  // LIMPEZA
   { id:20, cat:'limpeza',  name:'Detergente Ype',                emoji:'🧴', price:2.79,  old:null,  unit:'Frasco 500ml',    tag:null },
   { id:21, cat:'limpeza',  name:'Sabão em Pó 1600g',             emoji:'🧼', price:7.99,  old:9.65,  unit:'Pacote 1,6kg',    tag:'promo' },
   { id:22, cat:'limpeza',  name:'Água Sanitária 2L',             emoji:'🧴', price:5.99,  old:null,  unit:'Garrafa 2L',      tag:null },
   { id:23, cat:'limpeza',  name:'Desinfetante 500ml',            emoji:'🧴', price:5.49,  old:null,  unit:'Frasco 500ml',    tag:null },
   { id:24, cat:'limpeza',  name:'Papel Higiênico 12 rolos',      emoji:'🧻', price:7.99,  old:10.67, unit:'Pack 12 rolos',   tag:'promo' },
 
-  // FRIOS & LATICÍNIOS
   { id:25, cat:'frios',    name:'Leite Integral 1L',             emoji:'🥛', price:5.99,  old:null,  unit:'Caixa 1L',        tag:null },
   { id:26, cat:'frios',    name:'Queijo Mussarela 500g',         emoji:'🧀', price:22.90, old:27.90, unit:'Peça 500g',       tag:'promo' },
   { id:27, cat:'frios',    name:'Presunto Fatiado 200g',         emoji:'🥓', price:9.90,  old:null,  unit:'Bandeja 200g',    tag:null },
   { id:28, cat:'frios',    name:'Iogurte Natural',               emoji:'🥛', price:9.99,  old:null,  unit:'Garrafa 850g',    tag:null },
   { id:29, cat:'frios',    name:'Manteiga 200g',                 emoji:'🧈', price:12.90, old:null,  unit:'Pote 200g',       tag:null },
 
-  // PADARIA
   { id:30, cat:'padaria',  name:'Pão de Forma Tradicional',      emoji:'🍞', price:7.99,  old:null,  unit:'Pacote 350g',     tag:null },
   { id:31, cat:'padaria',  name:'Pão Francês kg',                emoji:'🥖', price:13.98, old:null,  unit:'Por kg',          tag:null },
   { id:32, cat:'padaria',  name:'Bolo Laranja',                  emoji:'🍰', price:13.99, old:null,  unit:'Unidade',         tag:'new' },
@@ -964,6 +777,11 @@ const $ = (s) => document.querySelector(s);
 const $$ = (s) => document.querySelectorAll(s);
 const fmt = (v) => v.toLocaleString('pt-BR', { style:'currency', currency:'BRL' });
 
+/* Referências de busca */
+const searchInput = $('#searchInput');
+const searchBtn   = $('#searchBtn');
+const searchClear = $('#searchClear');
+
 /* =========================================================
    RENDER CATEGORIAS
    ========================================================= */
@@ -978,26 +796,48 @@ function renderCategories(){
 }
 
 /* =========================================================
-   RENDER PRODUTOS
+   RENDER PRODUTOS (com filtro por texto + categoria)
    ========================================================= */
 function renderProducts(){
   const grid = $('#productGrid');
   let list = PRODUCTS;
 
+  // Filtro por categoria
   if (currentCategory !== 'todos') list = list.filter(p => p.cat === currentCategory);
-  if (currentSearch.trim()) {
-    const q = currentSearch.toLowerCase();
-    list = list.filter(p => p.name.toLowerCase().includes(q));
+
+  // Filtro por busca (nome do produto OU nome da categoria)
+  const q = currentSearch.trim().toLowerCase();
+  if (q) {
+    list = list.filter(p =>
+      p.name.toLowerCase().includes(q) ||
+      catName(p.cat).toLowerCase().includes(q)
+    );
   }
 
+  // Cabeçalho
+  if (q) {
+    $('#productsTitle').textContent = `Resultados para "${currentSearch.trim()}"`;
+    $('#productsSub').textContent = `${list.length} produto(s) encontrado(s)`;
+  } else if (currentCategory !== 'todos') {
+    const cat = CATEGORIES.find(c => c.id === currentCategory);
+    $('#productsTitle').textContent = cat ? cat.name : 'Produtos';
+    $('#productsSub').textContent = cat ? cat.desc : '';
+  } else {
+    $('#productsTitle').textContent = 'Ofertas da semana';
+    $('#productsSub').textContent = 'Os melhores preços para você economizar';
+  }
+
+  // Empty state
   if (list.length === 0) {
     grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--gray-500)">
       <div style="font-size:3rem;opacity:.4">🔍</div>
-      <p style="margin-top:12px;font-weight:600">Nenhum produto encontrado</p>
+      <p style="margin-top:12px;font-weight:700;color:var(--gray-700)">Nenhum produto encontrado</p>
+      <p style="margin-top:4px;font-size:.88rem">Tente outro termo ou <a href="#" onclick="event.preventDefault();showAll()" style="color:var(--green-600);font-weight:700">ver todos os produtos</a></p>
     </div>`;
     return;
   }
 
+  // Lista
   grid.innerHTML = list.map(p => {
     const inCart = cart.find(i => i.id === p.id);
     const tagHTML = p.tag === 'promo' ? '<span class="product-tag promo">Oferta</span>'
@@ -1031,35 +871,85 @@ function catName(id){
 }
 
 /* =========================================================
-   FILTROS
+   AÇÕES DE FILTRO / BUSCA
    ========================================================= */
+
+/** Limpa todos os filtros e mostra todos os produtos */
+function showAll(){
+  currentCategory = 'todos';
+  currentSearch = '';
+  searchInput.value = '';
+  searchClear.classList.remove('show');
+  $$('.cat-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === 'todos'));
+  renderProducts();
+}
+
+/** Filtra por categoria (usado nos cards e na nav) */
 function filterCategory(id){
   currentCategory = id;
   currentSearch = '';
-  $('#searchInput').value = '';
+  searchInput.value = '';
+  searchClear.classList.remove('show');
   $$('.cat-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === id));
-  const cat = CATEGORIES.find(c => c.id === id);
-  $('#productsTitle').textContent = id === 'todos' ? 'Ofertas da semana' : (cat ? cat.name : 'Produtos');
-  $('#productsSub').textContent = id === 'todos'
-    ? 'Os melhores preços para você economizar'
-    : (cat ? cat.desc : '');
   renderProducts();
   document.getElementById('produtos').scrollIntoView({ behavior:'smooth', block:'start' });
 }
 
+/** Executa a busca. Se `scroll`, rola até os resultados. */
+function performSearch(scroll = true){
+  currentSearch = searchInput.value;
+  currentCategory = 'todos';
+  $$('.cat-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === 'todos'));
+  renderProducts();
+  if (scroll) {
+    document.getElementById('produtos').scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+}
+
+/* =========================================================
+   LISTENERS DA BUSCA
+   ========================================================= */
+
+// 1) Filtro ao vivo (enquanto digita) — sem rolar
+searchInput.addEventListener('input', () => {
+  searchClear.classList.toggle('show', searchInput.value.length > 0);
+  performSearch(false);
+});
+
+// 2) Botão "Buscar" — filtra E rola até os resultados
+searchBtn.addEventListener('click', () => {
+  performSearch(true);
+  searchBtn.blur();
+});
+
+// 3) Enter no campo — mesma coisa do botão
+searchInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    performSearch(true);
+  }
+  if (e.key === 'Escape') {
+    searchClear.click();
+  }
+});
+
+// 4) Botão "✕" para limpar
+searchClear.addEventListener('click', () => {
+  searchInput.value = '';
+  searchClear.classList.remove('show');
+  performSearch(false);
+  searchInput.focus();
+});
+
+// 5) Nav de categorias
 $$('.cat-btn').forEach(btn => {
   btn.addEventListener('click', () => filterCategory(btn.dataset.cat));
 });
 
-$('#searchInput').addEventListener('input', (e) => {
-  currentSearch = e.target.value;
-  currentCategory = 'todos';
-  $$('.cat-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === 'todos'));
-  $('#productsTitle').textContent = currentSearch ? `Resultados para "${currentSearch}"` : 'Ofertas da semana';
-  $('#productsSub').textContent = currentSearch
-    ? `${PRODUCTS.filter(p => p.name.toLowerCase().includes(currentSearch.toLowerCase())).length} produto(s) encontrado(s)`
-    : 'Os melhores preços para você economizar';
-  renderProducts();
+// 6) Link "Ver todos"
+$('#seeAllBtn').addEventListener('click', (e) => {
+  e.preventDefault();
+  showAll();
 });
 
 function scrollToProducts(){
@@ -1205,7 +1095,6 @@ renderProducts();
 updateCartUI();
 </script>
 
-<!-- Dados estruturados (SEO local) -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
