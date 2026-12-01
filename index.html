@@ -543,7 +543,6 @@
 
 <!-- =========================================================
      BANNER DA LOJA — GIF animado clicável → WhatsApp
-     Arquivo: 5634c105c9e333d38c189a6d6444ebbcb5202b6b094b8ed458c036fc25c0d518.gif
      ========================================================= -->
 <a href="https://wa.me/5512997690407?text=Ol%C3%A1%21%20Vim%20pelo%20site%20do%20Supermercado%20RND%20e%20gostaria%20de%20fazer%20um%20pedido%20%F0%9F%9B%92"
    target="_blank" rel="noopener"
@@ -902,45 +901,55 @@ const CATEGORIES = [
   { id:'padaria',  name:'Padaria',         emoji:'🥖', desc:'Pães, bolos, torradas' }
 ];
 
+/* =========================================================
+   PRODUTOS — SINCRONIZADOS COM "RND 3 - Página1.csv"
+   (id, cat, name, emoji, price, old, unit, tag)
+   ========================================================= */
 const PRODUCTS = [
-  { id:1,  cat:'graos',    name:'Arroz Tipo 1 - 5kg',        emoji:'🍚', price:24.90, old:29.90, unit:'Pacote 5kg',      tag:'promo' },
-  { id:2,  cat:'graos',    name:'Feijão Carioca - 1kg',      emoji:'🫘', price:8.49,  old:9.90,  unit:'Pacote 1kg',      tag:'promo' },
-  { id:3,  cat:'graos',    name:'Feijão Preto - 1kg',        emoji:'🫘', price:9.29,  old:null,  unit:'Pacote 1kg',      tag:null },
-  { id:4,  cat:'graos',    name:'Milho Verde em Lata 170g',  emoji:'🌽', price:4.99,  old:null,  unit:'Lata 170g',       tag:null },
-  { id:5,  cat:'graos',    name:'Lentilha - 500g',           emoji:'🫘', price:7.49,  old:null,  unit:'Pacote 500g',     tag:null },
-  { id:6,  cat:'graos',    name:'Arroz Integral - 1kg',      emoji:'🌾', price:9.90,  old:null,  unit:'Pacote 1kg',      tag:'new' },
+  // GRÃOS & CEREAIS
+  { id:1,  cat:'graos',    name:'Arroz - Promoção',              emoji:'🍚', price:15.99, old:29.90, unit:'Pacote 5kg',      tag:'promo' },
+  { id:2,  cat:'graos',    name:'Feijão Tarumã',                 emoji:'🫘', price:7.99,  old:9.90,  unit:'Pacote 1kg',      tag:'promo' },
+  { id:3,  cat:'graos',    name:'Feijão Preto - 1kg',            emoji:'🫘', price:9.29,  old:null,  unit:'Pacote 1kg',      tag:null },
+  { id:4,  cat:'graos',    name:'Milho Verde em Lata 170g',      emoji:'🌽', price:2.99,  old:null,  unit:'Lata 170g',       tag:null },
+  { id:5,  cat:'graos',    name:'Lentilha - 500g',               emoji:'🫘', price:7.49,  old:null,  unit:'Pacote 500g',     tag:null },
+  { id:6,  cat:'graos',    name:'Arroz Integral - 1kg',          emoji:'🌾', price:9.90,  old:null,  unit:'Pacote 1kg',      tag:'new' },
 
-  { id:7,  cat:'bebidas',  name:'Refrigerante Coca-Cola 2L', emoji:'🥤', price:9.99,  old:12.90, unit:'Garrafa 2L',      tag:'promo' },
-  { id:8,  cat:'bebidas',  name:'Guaraná Antarctica 2L',     emoji:'🥤', price:7.49,  old:null,  unit:'Garrafa 2L',      tag:null },
-  { id:9,  cat:'bebidas',  name:'Suco de Laranja 1L',        emoji:'🧃', price:8.90,  old:null,  unit:'Caixa 1L',        tag:null },
-  { id:10, cat:'bebidas',  name:'Água Mineral 1,5L',         emoji:'💧', price:2.99,  old:null,  unit:'Garrafa 1,5L',    tag:null },
-  { id:11, cat:'bebidas',  name:'Cerveja Lata 350ml (pack 12)', emoji:'🍺', price:39.90, old:49.90, unit:'Pack 12 un',   tag:'promo' },
-  { id:12, cat:'bebidas',  name:'Energético 473ml',          emoji:'⚡', price:9.90,  old:null,  unit:'Lata 473ml',      tag:'new' },
+  // BEBIDAS
+  { id:7,  cat:'bebidas',  name:'Refrigerante Coca-Cola 2L',     emoji:'🥤', price:8.49,  old:12.90, unit:'Garrafa 2L',      tag:'promo' },
+  { id:8,  cat:'bebidas',  name:'Guaraná Antarctica 2L',         emoji:'🥤', price:8.99,  old:null,  unit:'Garrafa 2L',      tag:null },
+  { id:9,  cat:'bebidas',  name:'Suco Maguary',                  emoji:'🧃', price:4.99,  old:null,  unit:'Garrafa 1L',      tag:null },
+  { id:10, cat:'bebidas',  name:'Água Mineral 1500ml',           emoji:'💧', price:2.89,  old:null,  unit:'Garrafa 1,5L',    tag:null },
+  { id:11, cat:'bebidas',  name:'Cerveja Brahma',                emoji:'🍺', price:3.49,  old:5.80,  unit:'Lata 269ml',      tag:'promo' },
+  { id:12, cat:'bebidas',  name:'Energético 473ml',              emoji:'⚡', price:9.90,  old:null,  unit:'Lata 473ml',      tag:'new' },
 
-  { id:13, cat:'mercearia',name:'Óleo de Soja - 900ml',      emoji:'🛢️', price:7.29,  old:8.90,  unit:'Garrafa 900ml',   tag:'promo' },
-  { id:14, cat:'mercearia',name:'Açúcar Refinado - 1kg',     emoji:'🍬', price:5.49,  old:null,  unit:'Pacote 1kg',      tag:null },
-  { id:15, cat:'mercearia',name:'Café Torrado e Moído 500g', emoji:'☕', price:18.90, old:22.90, unit:'Pacote 500g',     tag:'promo' },
-  { id:16, cat:'mercearia',name:'Sal Refinado - 1kg',        emoji:'🧂', price:2.49,  old:null,  unit:'Pacote 1kg',      tag:null },
-  { id:17, cat:'mercearia',name:'Macarrão Espaguete 500g',   emoji:'🍝', price:4.29,  old:null,  unit:'Pacote 500g',     tag:null },
-  { id:18, cat:'mercearia',name:'Farinha de Trigo 1kg',      emoji:'🌾', price:6.49,  old:null,  unit:'Pacote 1kg',      tag:null },
-  { id:19, cat:'mercearia',name:'Molho de Tomate 340g',      emoji:'🍅', price:3.99,  old:null,  unit:'Sachê 340g',      tag:null },
+  // MERCEARIA
+  { id:13, cat:'mercearia',name:'Óleo de Soja - 900ml',          emoji:'🛢️', price:7.39,  old:8.90,  unit:'Garrafa 900ml',   tag:'promo' },
+  { id:14, cat:'mercearia',name:'Açúcar Refinado - 1kg',         emoji:'🍬', price:3.19,  old:null,  unit:'Pacote 1kg',      tag:null },
+  { id:15, cat:'mercearia',name:'Café Melita',                   emoji:'☕', price:22.99, old:23.79, unit:'Pacote 500g',     tag:'promo' },
+  { id:16, cat:'mercearia',name:'Sal Refinado - 1kg',            emoji:'🧂', price:4.49,  old:null,  unit:'Pacote 1kg',      tag:null },
+  { id:17, cat:'mercearia',name:'Macarrão Benta',                emoji:'🍝', price:2.89,  old:null,  unit:'Pacote 500g',     tag:null },
+  { id:18, cat:'mercearia',name:'Farinha de Trigo 1kg',          emoji:'🌾', price:6.49,  old:null,  unit:'Pacote 1kg',      tag:null },
+  { id:19, cat:'mercearia',name:'Molho de Tomate 340g',          emoji:'🍅', price:3.99,  old:null,  unit:'Sachê 340g',      tag:null },
 
-  { id:20, cat:'limpeza',  name:'Detergente Líquido 500ml',  emoji:'🧴', price:3.49,  old:null,  unit:'Frasco 500ml',    tag:null },
-  { id:21, cat:'limpeza',  name:'Sabão em Pó 1,6kg',         emoji:'🧼', price:19.90, old:24.90, unit:'Pacote 1,6kg',    tag:'promo' },
-  { id:22, cat:'limpeza',  name:'Água Sanitária 2L',         emoji:'🧴', price:6.90,  old:null,  unit:'Garrafa 2L',      tag:null },
-  { id:23, cat:'limpeza',  name:'Desinfetante 500ml',        emoji:'🧴', price:5.49,  old:null,  unit:'Frasco 500ml',    tag:null },
-  { id:24, cat:'limpeza',  name:'Papel Higiênico 12 rolos',  emoji:'🧻', price:24.90, old:29.90, unit:'Pack 12 rolos',   tag:'promo' },
+  // LIMPEZA
+  { id:20, cat:'limpeza',  name:'Detergente Ype',                emoji:'🧴', price:2.79,  old:null,  unit:'Frasco 500ml',    tag:null },
+  { id:21, cat:'limpeza',  name:'Sabão em Pó 1600g',             emoji:'🧼', price:7.99,  old:9.65,  unit:'Pacote 1,6kg',    tag:'promo' },
+  { id:22, cat:'limpeza',  name:'Água Sanitária 2L',             emoji:'🧴', price:5.99,  old:null,  unit:'Garrafa 2L',      tag:null },
+  { id:23, cat:'limpeza',  name:'Desinfetante 500ml',            emoji:'🧴', price:5.49,  old:null,  unit:'Frasco 500ml',    tag:null },
+  { id:24, cat:'limpeza',  name:'Papel Higiênico 12 rolos',      emoji:'🧻', price:7.99,  old:10.67, unit:'Pack 12 rolos',   tag:'promo' },
 
-  { id:25, cat:'frios',    name:'Leite Integral 1L',         emoji:'🥛', price:5.29,  old:null,  unit:'Caixa 1L',        tag:null },
-  { id:26, cat:'frios',    name:'Queijo Mussarela 500g',     emoji:'🧀', price:22.90, old:27.90, unit:'Peça 500g',       tag:'promo' },
-  { id:27, cat:'frios',    name:'Presunto Fatiado 200g',     emoji:'🥓', price:9.90,  old:null,  unit:'Bandeja 200g',    tag:null },
-  { id:28, cat:'frios',    name:'Iogurte Natural 170g',      emoji:'🥛', price:3.49,  old:null,  unit:'Pote 170g',       tag:null },
-  { id:29, cat:'frios',    name:'Manteiga 200g',             emoji:'🧈', price:12.90, old:null,  unit:'Pote 200g',       tag:null },
+  // FRIOS & LATICÍNIOS
+  { id:25, cat:'frios',    name:'Leite Integral 1L',             emoji:'🥛', price:5.99,  old:null,  unit:'Caixa 1L',        tag:null },
+  { id:26, cat:'frios',    name:'Queijo Mussarela 500g',         emoji:'🧀', price:22.90, old:27.90, unit:'Peça 500g',       tag:'promo' },
+  { id:27, cat:'frios',    name:'Presunto Fatiado 200g',         emoji:'🥓', price:9.90,  old:null,  unit:'Bandeja 200g',    tag:null },
+  { id:28, cat:'frios',    name:'Iogurte Natural',               emoji:'🥛', price:9.99,  old:null,  unit:'Garrafa 850g',    tag:null },
+  { id:29, cat:'frios',    name:'Manteiga 200g',                 emoji:'🧈', price:12.90, old:null,  unit:'Pote 200g',       tag:null },
 
-  { id:30, cat:'padaria',  name:'Pão de Forma Tradicional',  emoji:'🍞', price:7.90,  old:null,  unit:'Pacote 500g',     tag:null },
-  { id:31, cat:'padaria',  name:'Pão Francês (kg)',          emoji:'🥖', price:14.90, old:null,  unit:'Por kg',          tag:null },
-  { id:32, cat:'padaria',  name:'Bolo de Cenoura c/ Cobertura', emoji:'🍰', price:19.90, old:null, unit:'Unidade',       tag:'new' },
-  { id:33, cat:'padaria',  name:'Torrada Integral 200g',     emoji:'🍞', price:6.49,  old:null,  unit:'Pacote 200g',     tag:null }
+  // PADARIA
+  { id:30, cat:'padaria',  name:'Pão de Forma Tradicional',      emoji:'🍞', price:7.99,  old:null,  unit:'Pacote 350g',     tag:null },
+  { id:31, cat:'padaria',  name:'Pão Francês kg',                emoji:'🥖', price:13.98, old:null,  unit:'Por kg',          tag:null },
+  { id:32, cat:'padaria',  name:'Bolo Laranja',                  emoji:'🍰', price:13.99, old:null,  unit:'Unidade',         tag:'new' },
+  { id:33, cat:'padaria',  name:'Torrada Integral 200g',         emoji:'🍞', price:6.49,  old:null,  unit:'Pacote 200g',     tag:null }
 ];
 
 /* =========================================================
