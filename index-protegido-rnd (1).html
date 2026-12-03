@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Supermercado RND — Taubaté/SP</title>
+<meta name="description" content="Supermercado RND em Taubaté - Jardim Continental. Compre online com entrega rápida.">
+<meta name="theme-color" content="#191982">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23d81634'/%3E%3Ctext x='50' y='68' font-family='Arial' font-size='56' font-weight='bold' fill='%23FFDE21' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--b:#191982;--y:#FFDE21;--r:#d81634;--t:#1A202C;--g:#718096;--l:#E2E8F0;--bg:#f5f5f5;--w:1360px}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{font-family:Poppins,system-ui,Arial,sans-serif;background:var(--bg);color:var(--t);line-height:1.4;overflow-x:clip}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+.in{max-width:var(--w);margin:0 auto;padding:0 16px}
+.top{background:var(--b);color:#fff;font-size:12px;padding:9px 0}.top .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hd{position:sticky;top:0;z-index:40;background:var(--y)}.hm{display:flex;align-items:center;gap:14px;padding:8px 16px;max-width:var(--w);margin:auto}
+.logo{display:flex;align-items:center;gap:10px;color:var(--r)}.lm{width:46px;height:46px;border-radius:50%;background:var(--r);color:var(--y);display:grid;place-items:center;font-weight:700;font-size:22px}
+.lt{display:flex;flex-direction:column;line-height:1}.lt small{font-size:9px;letter-spacing:2px;text-transform:uppercase}.lt b{font-size:20px;letter-spacing:1px}
+.sr{flex:1;max-width:620px;display:flex}.sr input{flex:1;height:46px;border:1px solid var(--l);border-radius:12px 0 0 12px;padding:0 16px;outline:0;min-width:0}
+.sr button{width:52px;background:#fff;border-radius:0 12px 12px 0;border:1px solid var(--l);border-left:0}
+.ab{display:flex;gap:4px;margin-left:auto;align-items:center}.ib{padding:10px 12px;border-radius:10px;color:var(--r);font-weight:500;font-size:14px;position:relative;white-space:nowrap;display:flex;align-items:center;gap:4px}.ib:hover{background:rgba(216,22,52,.1)}
+.cc{position:absolute;top:0;right:0;background:var(--r);color:#fff;font-size:10px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center}
+.nv{border-top:1px solid rgba(216,22,52,.15);overflow-x:auto;scrollbar-width:none}.nv .in{display:flex;gap:4px;padding:6px 16px;white-space:nowrap}
+.ch{padding:8px 14px;border-radius:99px;font-size:13px;font-weight:500;color:var(--r)}.ch:hover{background:rgba(216,22,52,.1)}.ch.on{background:var(--r);color:#fff}
+.gif-banner{display:block;max-width:var(--w);margin:12px auto 0;padding:0 16px}.gif-banner img{width:100%;height:auto;border-radius:12px;display:block;box-shadow:0 6px 20px rgba(0,0,0,.1)}
+.hero{position:relative;overflow:hidden;color:#fff;min-height:300px;margin-top:12px}.sl{position:absolute;inset:0;display:flex;align-items:center;padding:40px 6vw;opacity:0;transition:opacity .6s}.sl.on{opacity:1;position:relative}
+.s0{background:linear-gradient(120deg,#191982,#3a3ac9)}.s1{background:linear-gradient(120deg,#a10f26,#d81634)}.s2{background:linear-gradient(120deg,#c9a800,#ffde21);color:#3a2d00}
+.sl div{max-width:560px}.tag{display:inline-block;background:rgba(255,255,255,.2);padding:4px 12px;border-radius:99px;font-size:12px;font-weight:600;text-transform:uppercase}
+.sl h1,.sl h2{font-size:32px;margin:10px 0}.btn{display:inline-block;background:#fff;color:var(--r);padding:12px 22px;border-radius:10px;font-weight:600;font-size:14px;margin-top:10px}.s2 .btn{background:var(--r);color:#fff}
+.dots{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:2}.dots i{width:10px;height:10px;border-radius:5px;background:rgba(255,255,255,.5);cursor:pointer}.dots i.on{background:#fff;width:26px}
+.sec{padding:22px 0}.sh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.sh h2{font-size:20px}.sh p{font-size:13px;color:var(--g)}
+.sh select{padding:8px 12px;border:1px solid var(--l);border-radius:8px;background:#fff}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.pc{background:#fff;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 0 2px rgba(0,0,0,.15);transition:.2s}.pc:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(15,23,42,.1)}
+.pi{aspect-ratio:1;border-radius:8px;background:linear-gradient(135deg,#f7fafc,#edf2f7);display:grid;place-items:center;font-size:56px;position:relative;cursor:pointer;overflow:hidden}.pi img{width:100%;height:100%;object-fit:contain;background:#fff}
+.bd{position:absolute;top:8px;left:8px;background:var(--r);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px}
+.pn{font-size:13px;font-weight:500;min-height:34px;cursor:pointer}.old{font-size:11px;color:var(--g);text-decoration:line-through;display:block;min-height:16px}.now{font-size:18px;font-weight:700;color:var(--r)}.un{font-size:11px;color:var(--g)}
+.add{margin-top:auto;background:var(--r);color:#fff;border-radius:8px;padding:10px;font-weight:600;font-size:13px}.add:hover{background:#b7112a}
+.qt{display:inline-flex;align-items:center;border:1px solid var(--l);border-radius:8px;overflow:hidden}.qt button{width:30px;height:30px;font-size:16px;font-weight:700;color:var(--r)}.qt span{min-width:28px;text-align:center;font-size:14px}
+.emp{text-align:center;color:var(--g);padding:40px 0}
+.pg{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.ph{position:relative;border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.1);background:#fff}.ph img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.ph span{position:absolute;left:14px;bottom:12px;color:#fff;font-weight:600;font-size:14px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.promo{background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;border-radius:14px;padding:30px 34px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.promo h3{font-size:22px}.promo .btn{margin:0;color:#ea580c}
+.ft{display:grid;grid-template-columns:1.1fr 1fr;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.1)}.ft img{width:100%;height:100%;object-fit:cover;min-height:220px}.ft div{padding:34px;display:flex;flex-direction:column;justify-content:center;gap:10px}.ft h3{font-size:24px;color:#7a1116}.ft p{font-size:14px;color:#4A5568}
+.ov{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:60;display:none}.ov.on{display:block}
+.dr{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#fff;z-index:70;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}.dr.on{transform:none}
+.dh{padding:16px;border-bottom:1px solid var(--l);display:flex;justify-content:space-between;align-items:center;font-weight:600}.db{flex:1;overflow:auto;padding:12px 16px}.df{padding:16px;border-top:1px solid var(--l);display:grid;gap:6px}
+.ci{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--l);font-size:13px}.ci .e{display:grid;place-items:center;width:44px;height:44px;font-size:30px;border-radius:6px;overflow:hidden;background:#f7fafc}.ci .e img{width:44px;height:44px;object-fit:contain}
+.rw{display:flex;justify-content:space-between;font-size:14px}.rw.t{font-weight:700;font-size:17px}
+.pri{background:var(--r);color:#fff;border-radius:10px;padding:13px;font-weight:600;width:100%;text-align:center}.pri:hover{background:#b7112a}.sec2{border:1px solid var(--l);border-radius:10px;padding:11px;font-weight:600;width:100%}
+.mo{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:80;display:none;align-items:center;justify-content:center;padding:12px;overflow:auto}.mo.on{display:flex}
+.box{background:#fff;border-radius:16px;width:min(520px,100%);max-height:94vh;overflow:auto;padding:22px;position:relative}.x{position:absolute;top:10px;right:14px;font-size:24px;color:var(--g)}
+.box h3{font-size:20px;margin-bottom:12px}.fm{display:grid;gap:10px}.fm label{font-size:12px;font-weight:600;color:var(--g);display:grid;gap:4px}
+.fm input,.fm select,.fm textarea{border:1px solid var(--l);border-radius:8px;padding:10px 12px;font-size:16px;outline:0;width:100%}.fm input:focus,.fm select:focus,.fm textarea:focus{border-color:var(--b)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}.tabs button{padding:8px 14px;border-radius:99px;background:#edf2f7;font-size:13px;font-weight:500}.tabs button.on{background:var(--b);color:#fff}
+.er{color:var(--r);font-size:13px;min-height:18px}.lk{color:var(--r);font-weight:600;text-decoration:underline;font-size:13px}.card{border:1px solid var(--l);border-radius:10px;padding:12px;margin-bottom:10px;font-size:13px}
+.pd{display:grid;grid-template-columns:140px 1fr;gap:16px;align-items:center}.pd .pi{font-size:80px;cursor:default}
+.nl{background:var(--b);color:#fff;padding:28px 0;margin-top:24px}.nl .in{display:flex;gap:24px;align-items:center;flex-wrap:wrap}.nl form{display:flex;gap:8px;flex:1;min-width:260px;max-width:520px}.nl input{flex:1;height:46px;border-radius:8px;border:0;padding:0 14px;min-width:0;color:var(--t)}.nl button{height:46px;border-radius:8px;background:#d80929;color:#fff;padding:0 18px;font-weight:700;font-size:13px}
+footer{background:#fff}.fs{padding:22px 0;border-bottom:1px solid var(--l)}.fs h3{font-size:16px;margin-bottom:10px}.fl{display:flex;flex-wrap:wrap;gap:20px;font-size:14px}
+.fb{background:var(--b);color:#fff;padding:14px 0;font-size:13px}.fb .in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.wa{position:fixed;bottom:16px;left:16px;z-index:50;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-size:28px;box-shadow:0 8px 20px rgba(37,211,102,.4)}
+.ts{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(30px);background:#1A202C;color:#fff;padding:12px 20px;border-radius:10px;z-index:99;opacity:0;transition:.3s;font-size:14px;pointer-events:none;max-width:92vw;text-align:center}.ts.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:768px){.hm{flex-wrap:wrap;gap:10px}.sr{order:3;flex:1 1 100%;max-width:none}.lt small{display:none}.sl h1,.sl h2{font-size:24px}.gr{grid-template-columns:repeat(2,1fr)}.pd{grid-template-columns:1fr;text-align:center}.g2,.pg,.ft{grid-template-columns:1fr}.ib{padding:8px 10px;font-size:13px}.gif-banner{padding:0}.gif-banner img{border-radius:0}.ft div{padding:22px}}
+.zap{flex:0 1 300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:#25d366;color:#fff;border-radius:12px;padding:6px 14px;min-height:46px;box-shadow:0 3px 8px rgba(0,0,0,.2);line-height:1.15;text-align:center;border:2px solid #fff}.zap b{font-size:14px}.zap small{font-size:11px}.zap:hover{background:#1ebe5b}
+@media(max-width:768px){.zap{order:4;flex:1 1 100%}}
+</style>
+</head>
+<body>
+<div class="top"><div class="in"><span>Você está navegando em: <b id="addr"></b></span><span><a href="#horarios">🕒 Horários</a> &nbsp; 📞 <span id="ph"></span></span></div></div>
+<header class="hd">
+ <div class="hm">
+  <a class="logo" href="./"><span class="lm">R</span><span class="lt"><small>Supermercado</small><b>RND</b></span></a>
+  <form class="sr" onsubmit="return busca(event)"><input id="q" type="search" placeholder="Busque pelo produto" autocomplete="off" oninput="V.q=this.value;grid()"><button aria-label="Buscar">🔍</button></form>
+  <button class="zap" onclick="zap()" aria-label="Compre direto pelo WhatsApp"><b>💬 Compre direto pelo WhatsApp</b><small>Escolha os produtos e finalize em 1 minuto</small></button>
+  <div class="ab"><button class="ib" onclick="conta()">👤 <span id="accl">Entrar</span></button><button class="ib" onclick="dr(1)" aria-label="Carrinho">🛒<span class="cc" id="cc">0</span></button></div>
+ </div>
+ <nav class="nv"><div class="in" id="nav"></div></nav>
+</header>
+<a class="gif-banner" href="#vitrine" onclick="return gifClick(event)" aria-label="Promoção especial"><img src="./5634c105c9e333d38c189a6d6444ebbcb5202b6b094b8ed458c036fc25c0d518.gif" alt="Supermercado RND — promoção especial" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/tvvalenarede/SUPERMERCADORND/main/5634c105c9e333d38c189a6d6444ebbcb5202b6b094b8ed458c036fc25c0d518.gif'"></a>
+<section class="hero" id="hero">
+ <div class="sl s0 on"><div><span class="tag">Bem-vindo</span><h1>Supermercado RND</h1><p>Compre online e receba em casa em Taubaté e região.</p><a class="btn" href="#vitrine">Ver produtos</a></div></div>
+ <div class="sl s1"><div><span class="tag">Ofertas da semana</span><h2>Preços especiais em vários produtos</h2><p>Válidos enquanto durarem os estoques.</p><a class="btn" href="#vitrine" onclick="cat('promo')">Aproveitar agora</a></div></div>
+ <div class="sl s2"><div><span class="tag">Entrega</span><h2>Entregamos em Taubaté</h2><p id="entr"></p><a class="btn" href="#horarios">Saiba mais</a></div></div>
+ <div class="dots"><i class="on"></i><i></i><i></i></div>
+</section>
+<section class="sec" id="vitrine"><div class="in">
+ <div class="sh"><h2 id="vt">Todos os produtos</h2><select id="so" onchange="V.s=this.value;grid()"><option value="">Ordenar</option><option value="a">Menor preço</option><option value="d">Maior preço</option><option value="n">Nome (A-Z)</option></select></div>
+ <div class="gr" id="gr"></div>
+</div></section>
+<section class="sec"><div class="in"><div class="sh"><div><h2>📸 Conheça nossa loja</h2><p>Um espaço preparado com carinho para você</p></div></div>
+ <div class="pg" id="g1"></div></div></section>
+<section class="sec"><div class="in"><div class="promo"><div><h3>🔥 Combo churrasco com 25% OFF</h3><p>Leve carvão, linguiça, pão de alho e refrigerante.</p></div><a class="btn" href="#vitrine" onclick="cat('promo')">Aproveitar agora</a></div></div></section>
+<section class="sec"><div class="in"><div class="sh"><div><h2>🛒 Ambiente e qualidade</h2><p>Produtos frescos e atendimento de confiança</p></div></div>
+ <div class="pg" id="g2"></div></div></section>
+<section class="sec"><div class="in"><div class="ft"><img id="rr5" alt="Venha conhecer o RND"><div><span class="tag" style="background:#fee2e2;color:#b0161c;width:fit-content">🏪 Visite-nos</span><h3>Venha conhecer o RND de pertinho</h3><p>Estamos no Jardim Continental, prontos para atender você com produtos de qualidade, preços justos e muito carinho.</p><div><a class="btn" id="wa2" target="_blank" rel="noopener" style="background:var(--r);color:#fff">💬 Falar no WhatsApp</a></div></div></div></div></section>
+<section class="nl"><div class="in"><div style="flex:1"><h2 style="font-size:20px">Aproveite as nossas promoções!</h2><p style="font-size:13px;opacity:.85">Cadastre seu e-mail e receba ofertas exclusivas.</p></div>
+ <form onsubmit="return news(event)"><input type="email" id="ne" placeholder="Digite o seu e-mail" required><button>QUERO RECEBER</button></form></div></section>
+<footer id="contato">
+ <div class="in">
+  <div class="fs"><h3>Atendimento</h3><div class="fl"><span id="f0"></span><span id="f1"></span><a id="f2" target="_blank" rel="noopener"></a><a id="f3"></a></div></div>
+  <div class="fs" id="horarios"><h3>Horários de atendimento</h3><div class="fl"><span>🕒 Segunda a Sábado: 6h às 21h</span><span>🕒 Domingo: 6h às 20h</span></div></div>
+  <div class="fs"><h3>Siga nossas redes sociais</h3><div class="fl"><a id="fig" target="_blank" rel="noopener"></a><a id="ffb" target="_blank" rel="noopener"></a></div></div>
+ </div>
+ <div class="fb"><div class="in"><span>© <span id="yr"></span> Supermercado RND — Taubaté/SP · Site desenvolvido para uso do RND</span><span id="cnpj"></span></div></div>
+</footer>
+<a class="wa" id="waf" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+<div class="ov" id="ov" onclick="dr(0)"></div>
+<aside class="dr" id="dr"><div class="dh"><span>🛒 Meu carrinho</span><button onclick="dr(0)" style="font-size:22px">✕</button></div><div class="db" id="cb"></div><div class="df" id="cf"></div></aside>
+<div class="mo" id="mo" onclick="if(event.target==this)cm()"><div class="box" id="mb"></div></div>
+<div class="ts" id="ts"></div>
+
+<!-- Proteções de dissuasão: não impedem inspeção/cópia por ferramentas externas. -->
+<style>
+  /* Evita seleção acidental da interface; campos e textos de compra continuam selecionáveis. */
+  body, body * { -webkit-user-select: none; user-select: none; }
+  input, textarea, select, [contenteditable="true"],
+  .pn, .now, .old, .ci, .box, footer, .sec, .promo { -webkit-user-select: text; user-select: text; }
+  img { -webkit-user-drag: none; user-drag: none; }
+</style>
+<script>
+(() => {
+  'use strict';
+
+  // Barreiras simples contra cópia casual. Não substituem segurança no servidor.
+  document.addEventListener('contextmenu', event => {
+    if (!event.target.closest('input, textarea, select, [contenteditable="true"]')) {
+      event.preventDefault();
+    }
+  });
+
+  document.addEventListener('dragstart', event => {
+    if (event.target.closest('img')) event.preventDefault();
+  });
+
+  document.addEventListener('keydown', event => {
+    const key = (event.key || '').toLowerCase();
+    const blocked =
+      event.key === 'F12' ||
+      (event.ctrlKey && event.shiftKey && ['i', 'j', 'c'].includes(key)) ||
+      (event.ctrlKey && ['u', 's'].includes(key));
+
+    if (blocked) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  }, true);
+
+  // Não bloqueia Ctrl+C em campos, endereços, carrinho ou dados que o cliente precise copiar.
+})();
+</script>
+
+<script>
+'use strict';
+/* ===== CONFIGURAÇÃO — edite aqui ===== */
+const C={addr:'Av. Deputado Tarcílio Bernardo, 270 - Jardim Continental, Taubaté - SP, CEP 12093-686',phone:'(12) 3635-3567',wa:'5512997690407',waL:'(12) 99769-0407',email:'rhrnd@hotmail.com',cnpj:'CNPJ 28.039.665/0001-28',fee:7.9,free:150,min:30,ig:'tvvalenarede',fb:'tvrbrazil'};
+const CATS=[['promo','🏷️','Promoções'],['merc','🛒','Mercearia'],['acou','🥩','Açougue'],['pad','🥖','Padaria'],['hort','🥬','Hortifruti'],['lat','🧈','Laticínios'],['beb','🥤','Bebidas'],['limp','🧹','Limpeza'],['higi','💄','Perfumaria e Higiene'],['pet','🐾','Pet Shop'],['cong','❄️','Congelados']];
+/* categoria|emoji OU img:arquivo|nome|preço|preço antigo (opcional)|unidade */
+const PR=`merc|🍚|Arroz Branco Tipo 1 5kg|24.90|29.90|un
+merc|🫘|Feijão Carioca 1kg|7.49|8.99|un
+merc|🍝|Macarrão Espaguete 500g|3.99|4.99|un
+merc|🍬|Açúcar Refinado 1kg|4.49|5.49|un
+merc|☕|Café Torrado e Moído 500g|16.90|19.90|un
+merc|🌾|Farinha de Trigo 1kg|5.29||un
+merc|🍅|Molho de Tomate 340g|2.79||un
+merc|🧂|Sal Refinado 1kg|2.49||un
+merc|🫗|Óleo de Soja 900ml|6.79|7.99|un
+acou|🍗|Frango Inteiro Congelado|12.90||kg
+acou|🍗|Coxa e Sobrecoxa|11.90|13.90|kg
+acou|🥩|Carne Moída|34.90||kg
+acou|🌭|Linguiça Toscana|21.90||kg
+acou|🥩|Bife de Alcatra|59.90||kg
+pad|🥖|Pão Francês|14.90||kg
+pad|🍞|Pão de Forma 500g|7.29||un
+pad|🍰|Bolo de Fubá|9.90||un
+pad|🍪|Biscoito Recheado 130g|2.99||un
+hort|🍌|Banana Prata|5.99||kg
+hort|🍅|Tomate|7.90|9.50|kg
+hort|🥔|Batata|5.49||kg
+hort|🧅|Cebola|4.99||kg
+hort|🍎|Maçã|9.90||kg
+hort|🥬|Alface|3.49||un
+lat|🥛|Leite Integral 1L|4.99|5.99|un
+lat|🧀|Queijo Mussarela|39.90||kg
+lat|🥣|Iogurte Natural 170g|2.99||un
+lat|🧈|Manteiga 200g|12.90||un
+lat|🥚|Ovos Brancos — Dúzia|9.90||dz
+beb|🥤|Refrigerante Cola 2L|8.99||un
+beb|🍇|Suco de Uva 1L|7.49||un
+beb|💧|Água Mineral 1,5L|2.49||un
+beb|🍺|Cerveja Lata 350ml|3.99|4.49|un
+limp|🧴|Detergente 500ml|2.49|3.29|un
+limp|🧺|Sabão em Pó 1kg|12.90||un
+limp|🧪|Água Sanitária 1L|4.29||un
+limp|🧻|Papel Toalha 2un|6.90||un
+limp|🧹|Desinfetante 500ml|4.90||un
+higi|🧻|Papel Higiênico 12 rolos|18.90||pct
+higi|🧼|Sabonete 90g|2.99||un
+higi|🧴|Shampoo 350ml|11.90|13.90|un
+higi|🪥|Creme Dental 90g|3.49||un
+pet|🐶|Ração para Cães Adultos 1kg|14.90||un
+pet|🐱|Ração para Gatos 1kg|17.90||un
+cong|🍕|Pizza Congelada 460g|16.90||un
+cong|🍔|Hambúrguer 672g|19.90|22.90|un
+cong|🍨|Sorvete 1,5L|18.90||un
+promo|img:RR6.png|Kit Promoção Relâmpago — Foto 1|29.90|49.90|kit`.split('\n').map((l,i)=>{const[c,e,n,p,o,u]=l.split('|');return{id:i+1,c,e,n,p:+p,o:+o||0,u}});
+const UN={un:'Unidade',kg:'por kg',dz:'Dúzia',pct:'Pacote',kit:'Kit'};
+/* ===== utilidades ===== */
+const $=s=>document.querySelector(s),brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const P=id=>PR.find(p=>p.id===id);
+const RAW='https://raw.githubusercontent.com/tvvalenarede/SUPERMERCADORND/main/';
+function eImg(e){if(typeof e==='string'&&e.indexOf('img:')===0){const f=e.slice(4);return `<img src="./${esc(f)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${RAW}${esc(f)}'">`}return e}
+let V={cat:'all',q:'',s:''},cart=ld('rnd_cart',{}),tm;
+function toast(t){const e=$('#ts');e.textContent=t;e.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>e.classList.remove('on'),2600)}
+async function hash(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('rnd:'+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return btoa(unescape(encodeURIComponent('rnd:'+s)))}}
+function zap(){if(items().length){dr(1);toast("Confira seus itens e toque em Finalizar compra.")}else{$("#vitrine").scrollIntoView({behavior:"smooth"});toast("Toque em Adicionar nos produtos. Depois finalize pelo WhatsApp!")}}
+function gifClick(e){if(e&&e.preventDefault)e.preventDefault();const f=PR.find(p=>typeof p.e==='string'&&p.e.indexOf('img:RR6')===0);
+ if(f){add(f.id,1);setTimeout(()=>dr(1),250)}else{$('#vitrine').scrollIntoView({behavior:'smooth'})}return false}
+/* ===== vitrine ===== */
+function nav(){$('#nav').innerHTML=[['all','🏠','Todas'],...CATS].map(c=>`<button class="ch ${V.cat===c[0]?'on':''}" onclick="cat('${c[0]}')">${c[1]} ${c[2]}</button>`).join('')}
+function cat(c){V.cat=c;V.q='';$('#q').value='';nav();grid();$('#vitrine').scrollIntoView({behavior:'smooth'})}
+function busca(e){e.preventDefault();V.q=$('#q').value;V.cat='all';nav();grid();$('#vitrine').scrollIntoView({behavior:'smooth'});return false}
+const nz=s=>(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function grid(){
+ let l=PR.filter(p=>V.cat==='all'||(V.cat==='promo'?p.o>0:p.c===V.cat));
+ if(V.q.trim())l=l.filter(p=>nz(p.n).includes(nz(V.q.trim())));
+ if(V.s==='a')l.sort((a,b)=>a.p-b.p);if(V.s==='d')l.sort((a,b)=>b.p-a.p);if(V.s==='n')l.sort((a,b)=>a.n.localeCompare(b.n));
+ const ct=CATS.find(c=>c[0]===V.cat);
+ $('#vt').textContent=V.q.trim()?`${l.length} resultado(s) para "${V.q}"`:ct?ct[2]:'Todos os produtos';
+ $('#gr').innerHTML=l.length?l.map(p=>`<article class="pc"><div class="pi" onclick="prod(${p.id})">${eImg(p.e)}${p.o?`<span class="bd">-${Math.round((1-p.p/p.o)*100)}%</span>`:''}</div><h3 class="pn" onclick="prod(${p.id})">${esc(p.n)}</h3><div><span class="old">${p.o?brl(p.o):''}</span><span class="now">${brl(p.p)}</span></div><span class="un">${UN[p.u]}</span><button class="add" onclick="add(${p.id})">Adicionar</button></article>`).join(''):'<p class="emp" style="grid-column:1/-1">Nenhum produto encontrado.</p>'}
+function prod(id){const p=P(id);op(`<button class="x" onclick="cm()">✕</button><div class="pd"><div class="pi">${eImg(p.e)}</div><div><h3>${esc(p.n)}</h3>${p.o?`<span class="old">${brl(p.o)}</span>`:''}<div class="now" style="font-size:26px">${brl(p.p)}</div><p class="un" style="margin-bottom:12px">${UN[p.u]} • ${(CATS.find(c=>c[0]===p.c)||[])[2]}</p><div class="qt"><button onclick="pq(-1)">−</button><span id="pqv">1</span><button onclick="pq(1)">+</button></div><button class="pri" style="margin-top:14px" onclick="add(${p.id},+$('#pqv').textContent);cm()">Adicionar ao carrinho</button></div></div>`)}
+function pq(d){const e=$('#pqv');e.textContent=Math.max(1,Math.min(99,+e.textContent+d))}
+/* ===== carrinho ===== */
+const items=()=>Object.keys(cart).map(k=>({p:P(+k),q:cart[k]})).filter(i=>i.p);
+const sub=()=>items().reduce((s,i)=>s+i.p.p*i.q,0);
+function add(id,q=1){cart[id]=Math.min(99,(cart[id]||0)+q);sc();toast('✓ Adicionado ao carrinho')}
+function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];sc()}
+function rm(id){delete cart[id];sc()}
+function sc(){sv('rnd_cart',cart);$('#cc').textContent=items().reduce((s,i)=>s+i.q,0);rc()}
+function rc(){const l=items();
+ $('#cb').innerHTML=l.length?l.map(({p,q})=>`<div class="ci"><span class="e">${eImg(p.e)}</span><div><b>${esc(p.n)}</b><br>${brl(p.p)} • ${UN[p.u]}<br><span class="qt" style="margin-top:4px"><button onclick="chg(${p.id},-1)">−</button><span>${q}</span><button onclick="chg(${p.id},1)">+</button></span></div><div style="text-align:right"><b>${brl(p.p*q)}</b><br><button class="lk" onclick="rm(${p.id})">remover</button></div></div>`).join(''):'<p class="emp">Seu carrinho está vazio.</p>';
+ $('#cf').innerHTML=l.length?`<div class="rw"><span>Subtotal</span><b>${brl(sub())}</b></div><p class="un">Taxa de entrega calculada no fechamento (grátis acima de ${brl(C.free)}).</p><button class="pri" onclick="checkout()">Finalizar compra</button><button class="sec2" onclick="clr()">Esvaziar carrinho</button>`:''}
+function clr(){cart={};sc()}
+function dr(o){$('#dr').classList.toggle('on',!!o);$('#ov').classList.toggle('on',!!o);if(o)rc()}
+function op(h){$('#mb').innerHTML=h;$('#mo').classList.add('on')}
+function cm(){$('#mo').classList.remove('on')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){cm();dr(0)}});
+/* ===== contas (guardadas no navegador do cliente) ===== */
+const users=()=>ld('rnd_users',[]),me=()=>users().find(u=>u.email===ld('rnd_ses',''));
+function hdr(){const u=me();$('#accl').textContent=u?u.name.split(' ')[0]:'Entrar'}
+function conta(){me()?area('pedidos'):auth('in')}
+function auth(t){op(`<button class="x" onclick="cm()">✕</button><div class="tabs"><button class="${t=='in'?'on':''}" onclick="auth('in')">Entrar</button><button class="${t=='up'?'on':''}" onclick="auth('up')">Criar conta</button></div>`+(t=='in'?
+ `<form class="fm" onsubmit="return login(event)"><label>E-mail<input name="email" type="email" required autocomplete="email"></label><label>Senha<input name="pw" type="password" required autocomplete="current-password"></label><div class="er" id="er"></div><button class="pri">Entrar</button></form>`:
+ `<form class="fm" onsubmit="return reg(event)"><label>Nome completo<input name="name" required minlength="3" autocomplete="name"></label><label>E-mail<input name="email" type="email" required autocomplete="email"></label><label>WhatsApp (com DDD)<input name="phone" required inputmode="tel" placeholder="(12) 90000-0000" autocomplete="tel"></label><div class="g2"><label>Senha (mín. 6)<input name="pw" type="password" required minlength="6" autocomplete="new-password"></label><label>Confirmar senha<input name="pw2" type="password" required minlength="6" autocomplete="new-password"></label></div><div class="er" id="er"></div><button class="pri">Criar conta</button></form>`))}
+async function reg(e){e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),er=$('#er'),em=f.email.trim().toLowerCase(),ph=f.phone.replace(/\D/g,'');
+ if(f.pw!==f.pw2){er.textContent='As senhas não conferem.';return false}
+ if(ph.length<10||ph.length>11){er.textContent='Informe o WhatsApp com DDD.';return false}
+ const l=users();if(l.some(u=>u.email===em)){er.textContent='Este e-mail já está cadastrado.';return false}
+ l.push({name:f.name.trim(),email:em,phone:ph,h:await hash(f.pw),addrs:[],at:new Date().toISOString()});sv('rnd_users',l);sv('rnd_ses',em);hdr();cm();toast('Conta criada! Bem-vindo(a).');return false}
+async function login(e){e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),u=users().find(x=>x.email===f.email.trim().toLowerCase());
+ if(!u||u.h!==await hash(f.pw)){$('#er').textContent='E-mail ou senha incorretos.';return false}
+ sv('rnd_ses',u.email);hdr();cm();toast('Olá, '+u.name.split(' ')[0]+'!');return false}
+function out(){sv('rnd_ses','');hdr();cm();toast('Você saiu da conta.')}
+function area(t){const u=me();if(!u)return auth('in');
+ const tb=`<button class="x" onclick="cm()">✕</button><h3>Olá, ${esc(u.name.split(' ')[0])}</h3><div class="tabs">${[['pedidos','Meus pedidos'],['end','Endereços'],['dados','Meus dados']].map(x=>`<button class="${t==x[0]?'on':''}" onclick="area('${x[0]}')">${x[1]}</button>`).join('')}</div>`;let b='';
+ if(t=='pedidos'){const o=ld('rnd_orders',[]).filter(x=>x.email===u.email).reverse();b=o.length?o.map(x=>`<div class="card"><b>Pedido #${x.id}</b> • ${new Date(x.date).toLocaleString('pt-BR')}<br>${x.items.map(i=>`${i.q}x ${esc(i.n)}`).join(', ')}<br>${x.mode=='retirada'?'Retirada na loja':'Entrega: '+esc(x.addr)} • ${esc(x.pay)}<div class="rw t" style="margin-top:6px"><span>Total</span><span>${brl(x.total)}</span></div><button class="lk" onclick="reorder(${x.id})">Repetir pedido</button></div>`).join(''):'<p class="emp">Você ainda não fez pedidos.</p>'}
+ if(t=='end'){b=(u.addrs.length?u.addrs.map((a,i)=>`<div class="card">📍 ${esc(a)} <button class="lk" style="float:right" onclick="delAd(${i})">excluir</button></div>`).join(''):'<p class="emp">Nenhum endereço salvo.</p>')+`<form class="fm" onsubmit="return newAd(event)"><label>Rua / Avenida<input name="r" required></label><div class="g2"><label>Número<input name="n" required></label><label>Bairro<input name="b" required></label></div><label>Complemento<input name="c"></label><button class="pri">Salvar endereço</button></form>`}
+ if(t=='dados'){b=`<div class="card"><b>${esc(u.name)}</b><br>${esc(u.email)}<br>WhatsApp: ${esc(u.phone)}</div><button class="sec2" onclick="out()">Sair da conta</button>`}
+ op(tb+b)}
+const adS=f=>`${f.r.trim()}, ${f.n.trim()}${f.c&&f.c.trim()?' - '+f.c.trim():''} - ${f.b.trim()}, Taubaté/SP`;
+function newAd(e){e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),l=users(),u=l.find(x=>x.email===ld('rnd_ses',''));u.addrs.push(adS(f));sv('rnd_users',l);area('end');return false}
+function delAd(i){const l=users(),u=l.find(x=>x.email===ld('rnd_ses',''));u.addrs.splice(i,1);sv('rnd_users',l);area('end')}
+function reorder(id){const o=ld('rnd_orders',[]).find(x=>x.id===id);if(!o)return;o.items.forEach(i=>{if(P(i.id))cart[i.id]=(cart[i.id]||0)+i.q});sc();cm();dr(1)}
+/* ===== checkout ===== */
+function fee(m){return m=='retirada'||sub()>=C.free?0:C.fee}
+function checkout(){const u=me()||{name:'',phone:'',addrs:[],guest:1};
+ if(sub()<C.min)return toast('Pedido mínimo: '+brl(C.min));
+ dr(0);op(`<button class="x" onclick="cm()">✕</button><h3>Finalizar pedido</h3><form class="fm" onsubmit="return pedido(event)">
+ ${u.guest?'<label>Seu nome<input name="gname" required autocomplete="name"></label><label>Seu WhatsApp (com DDD)<input name="gphone" required inputmode="tel" placeholder="(12) 90000-0000" autocomplete="tel"></label>':''}
+ <label>Como deseja receber?<select name="mode" id="md" onchange="ckt()"><option value="entrega">Entrega em casa</option><option value="retirada">Retirar na loja</option></select></label>
+ <div id="ad" class="fm">${u.addrs.length?`<label>Endereço<select name="sel" onchange="$('#na').style.display=this.value==''?'grid':'none'">${u.addrs.map((a,i)=>`<option value="${i}">${esc(a)}</option>`).join('')}<option value="">+ Novo endereço</option></select></label>`:''}
+  <div id="na" class="fm" style="display:${u.addrs.length?'none':'grid'}"><label>Rua / Avenida<input name="r"></label><div class="g2"><label>Número<input name="n"></label><label>Bairro<input name="b"></label></div><label>Complemento<input name="c"></label></div></div>
+ <label>Forma de pagamento<select name="pay" onchange="$('#tr').style.display=this.value=='Dinheiro'?'grid':'none'"><option>Pix</option><option>Cartão de crédito (na entrega)</option><option>Cartão de débito (na entrega)</option><option>Dinheiro</option></select></label>
+ <label id="tr" style="display:none">Troco para quanto?<input name="troco" placeholder="Ex.: R$ 100,00"></label>
+ <label>Observações<textarea name="obs" rows="2"></textarea></label>
+ <div class="card" id="rs"></div><div class="er" id="er"></div><button class="pri">Enviar pedido pelo WhatsApp</button></form>`);ckt()}
+function ckt(){const m=$('#md').value;$('#ad').style.display=m=='retirada'?'none':'grid';const f=fee(m);$('#rs').innerHTML=`<div class="rw"><span>Subtotal</span><span>${brl(sub())}</span></div><div class="rw"><span>Entrega</span><span>${f?brl(f):'Grátis'}</span></div><div class="rw t"><span>Total</span><span>${brl(sub()+f)}</span></div>`}
+function pedido(e){e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),u=me(),er=$('#er');let addr='';
+ const nm=u?u.name:(f.gname||'').trim(),ph=u?u.phone:String(f.gphone||'').replace(/\D/g,'');
+ if(!u&&(nm.length<3||ph.length<10||ph.length>11)){er.textContent='Informe seu nome e WhatsApp com DDD.';return false}
+ if(f.mode=='entrega'){if(u&&f.sel!==undefined&&f.sel!==''){addr=u.addrs[+f.sel]}
+  else{if(!(f.r&&f.n&&f.b&&f.r.trim()&&f.n.trim()&&f.b.trim())){er.textContent='Preencha rua, número e bairro.';return false}addr=adS(f);if(u){const l=users(),x=l.find(y=>y.email===u.email);if(!x.addrs.includes(addr)){x.addrs.push(addr);sv('rnd_users',l)}}}}
+ const l=items(),fe=fee(f.mode),total=sub()+fe,all=ld('rnd_orders',[]),id=1000+all.length+1;
+ const o={id,email:u?u.email:'convidado',date:new Date().toISOString(),items:l.map(i=>({id:i.p.id,n:i.p.n,q:i.q,p:i.p.p})),sub:sub(),fee:fe,total,mode:f.mode,addr,pay:f.pay+(f.troco?' (troco p/ '+f.troco+')':''),obs:f.obs||''};
+ all.push(o);sv('rnd_orders',all);cart={};sc();
+ const msg=`*Pedido #${id} — Supermercado RND*\nCliente: ${nm}\nWhatsApp: ${ph}\n\n${o.items.map(i=>`${i.q}x ${i.n} — ${brl(i.p*i.q)}`).join('\n')}\n\nSubtotal: ${brl(o.sub)}\nEntrega: ${fe?brl(fe):'Grátis'}\n*Total: ${brl(total)}*\n\n${f.mode=='retirada'?'Retirada na loja':'Entrega: '+addr}\nPagamento: ${o.pay}${o.obs?'\nObs.: '+o.obs:''}`;
+ const url=`https://api.whatsapp.com/send?phone=${C.wa}&text=${encodeURIComponent(msg)}`;window.open(url,'_blank');
+ op(`<button class="x" onclick="cm()">✕</button><h3>✅ Pedido #${id} registrado!</h3><p style="font-size:14px;margin-bottom:12px">Abrimos o WhatsApp com os dados do seu pedido. <b>Toque em enviar a mensagem</b> para que a loja receba.</p><a class="pri" style="display:block" href="${url}" target="_blank" rel="noopener">Abrir WhatsApp novamente</a>${u?'<button class="sec2" style="margin-top:8px" onclick="area(\'pedidos\')">Ver meus pedidos</button>':''}`);return false}
+function news(e){e.preventDefault();const l=ld('rnd_news',[]),m=$('#ne').value.trim().toLowerCase();if(!l.includes(m)){l.push(m);sv('rnd_news',l)}$('#ne').value='';toast('Inscrito com sucesso! ✓');return false}
+/* ===== início ===== */
+(function(){
+ $('#addr').textContent=C.addr;$('#ph').textContent=C.phone;$('#f0').textContent='📍 '+C.addr;$('#f1').textContent='📞 '+C.phone;$('#cnpj').textContent=C.cnpj;$('#yr').textContent=new Date().getFullYear();
+ $('#entr').textContent=`Taxa de ${brl(C.fee)} — grátis acima de ${brl(C.free)}. Pedido mínimo ${brl(C.min)}.`;
+ const w=`https://api.whatsapp.com/send?phone=${C.wa}`;$('#waf').href=w;$('#wa2').href=w;const f2=$('#f2');f2.href=w;f2.textContent='💬 '+C.waL;
+ const ig=$('#fig');ig.href='https://www.instagram.com/'+C.ig;ig.textContent='📸 Instagram @'+C.ig;const fb=$('#ffb');fb.href='https://www.facebook.com/'+C.fb;fb.textContent='👍 Facebook '+C.fb;const f3=$('#f3');f3.href='mailto:'+C.email;f3.textContent='✉️ '+C.email;
+ const ph=(f,t)=>`<div class="ph"><img src="./${f}" alt="${t}" loading="lazy" onerror="this.onerror=null;this.src='${RAW}${f}'"><span>${t}</span></div>`;
+ $('#g1').innerHTML=ph('RR1.png','Nossa loja')+ph('RR2.png','Variedade de produtos');$('#g2').innerHTML=ph('RR3.png','Atendimento')+ph('RR4.png','Seções da loja');
+ const r5=$('#rr5');r5.src='./RR5.png';r5.onerror=function(){this.onerror=null;this.src=RAW+'RR5.png'};
+ const sl=[...document.querySelectorAll('.sl')],dt=[...document.querySelectorAll('.dots i')];let k=0;
+ const go=n=>{k=n;sl.forEach((s,i)=>{s.classList.toggle('on',i===k);dt[i].classList.toggle('on',i===k)})};
+ dt.forEach((d,i)=>d.onclick=()=>go(i));setInterval(()=>go((k+1)%sl.length),6000);
+ nav();grid();sc();hdr();
+})();
+</script>
+</body>
+</html>
